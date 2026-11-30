@@ -1,0 +1,550 @@
+
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>แหล่งท่องเที่ยว | เที่ยวบ้านเรา</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #FFF8F5;
+    color: #654D50;
+    line-height: 1.7;
+}
+
+/* เมนูด้านบน */
+header {
+    background: #D995A6;
+    padding: 15px 35px;
+    color: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.site-name {
+    font-size: 26px;
+    font-weight: bold;
+    margin: 0;
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 22px;
+    margin: 0;
+    padding: 0;
+}
+
+nav a {
+    text-decoration: none;
+    color: white;
+    font-size: 16px;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    color: #FFE6C9;
+}
+
+/* ส่วนหัวเว็บไซต์ */
+.hero {
+    background: linear-gradient(135deg, #E8B6C3, #F5D9CC, #F7E8D8);
+    text-align: center;
+    padding: 75px 20px;
+    color: #704B55;
+}
+
+.hero h1 {
+    font-size: 38px;
+    font-weight: bold;
+    margin-bottom: 12px;
+}
+
+.hero p {
+    font-size: 18px;
+    margin: 0;
+}
+
+/* หัวข้อ */
+.section-title {
+    text-align: center;
+    margin: 55px 0 35px;
+}
+
+.section-title h2 {
+    color: #BD718D;
+    font-size: 30px;
+    font-weight: bold;
+}
+
+.section-title p {
+    color: #92777B;
+}
+
+/* การ์ดสถานที่ */
+.travel-section {
+    max-width: 1250px;
+    margin: auto;
+    padding: 0 20px 65px;
+}
+
+.place-card {
+    background: white;
+    border-radius: 18px;
+    overflow: hidden;
+    height: 100%;
+    box-shadow: 0 4px 15px rgba(120, 70, 80, 0.10);
+    transition: 0.3s;
+}
+
+.place-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 10px 25px rgba(120, 70, 80, 0.18);
+}
+
+.place-card img {
+    width: 100%;
+    height: 230px;
+    object-fit: cover;
+    transition: 0.4s;
+}
+
+.place-card:hover img {
+    transform: scale(1.04);
+}
+
+.image-wrap {
+    overflow: hidden;
+}
+
+.place-content {
+    padding: 22px;
+}
+
+.place-content h3 {
+    font-size: 21px;
+    color: #B96986;
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+.district {
+    display: inline-block;
+    background: #FBE8ED;
+    color: #B66E85;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 13px;
+    margin-bottom: 12px;
+}
+
+.place-content p {
+    font-size: 15px;
+    color: #76666A;
+    min-height: 90px;
+}
+
+/* จุดเด่นของสถานที่ */
+.highlight {
+    background: #FFF0F3;
+    color: #B66E85;
+    padding: 10px 13px;
+    border-radius: 10px;
+    font-size: 14px;
+    margin-top: 12px;
+    border-left: 4px solid #D995A6;
+}
+
+.highlight strong {
+    color: #A95775;
+}
+
+/* ส่วนเชื่อมโยงไปหน้าอาหาร */
+.food-cta {
+    max-width: 950px;
+    margin: 10px auto 70px;
+    padding: 45px 25px;
+    text-align: center;
+    background: linear-gradient(135deg, #FCE8ED, #FFF1E8);
+    border-radius: 25px;
+    box-shadow: 0 5px 18px rgba(160, 100, 120, 0.10);
+}
+
+.food-cta h2 {
+    color: #A95775;
+    font-size: 27px;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.food-cta p {
+    color: #92777B;
+    font-size: 16px;
+    margin-bottom: 22px;
+}
+
+.food-cta-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 13px 32px;
+    background: linear-gradient(135deg, #D995A6, #BC6F89);
+    color: white;
+    text-decoration: none;
+    font-size: 17px;
+    font-weight: bold;
+    border-radius: 35px;
+    box-shadow: 0 5px 12px rgba(188, 111, 137, 0.25);
+    transition: all 0.3s ease;
+}
+
+.food-cta-btn:hover {
+    color: white;
+    background: linear-gradient(135deg, #BC6F89, #A95775);
+    transform: translateY(-4px);
+    box-shadow: 0 8px 18px rgba(188, 111, 137, 0.35);
+}
+
+.food-cta-btn span {
+    font-size: 20px;
+    transition: 0.3s;
+}
+
+.food-cta-btn:hover span {
+    transform: translateX(5px);
+}
+
+/* ส่วนท้าย */
+.footer-section {
+    background: #D995A6;
+    color: white;
+    text-align: center;
+    padding: 25px 15px;
+}
+
+.footer-section p {
+    margin: 0;
+}
+
+/* ปุ่มกลับขึ้นด้านบน */
+.top-btn {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    border: none;
+    background: #D995A6;
+    color: white;
+    font-size: 22px;
+    cursor: pointer;
+    box-shadow: 0 3px 10px #aaa;
+}
+
+.top-btn:hover {
+    background: #BC6F89;
+}
+
+@media(max-width: 768px) {
+    header {
+        justify-content: center;
+        text-align: center;
+    }
+
+    nav ul {
+        justify-content: center;
+        gap: 12px;
+    }
+
+    .hero h1 {
+        font-size: 28px;
+    }
+
+    .place-card img {
+        height: 210px;
+    }
+
+    .food-cta {
+        margin: 10px 15px 50px;
+        padding: 35px 18px;
+    }
+
+    .food-cta h2 {
+        font-size: 23px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <p class="site-name">เที่ยวบ้านเรา</p>
+
+    <nav aria-label="เมนูหลัก">
+        <ul>
+            <li><a href="index.html">หน้าแรก</a></li>
+            <li><a href="places.html">ที่เที่ยว</a></li>
+            <li><a href="food.html">อาหาร</a></li>
+            <li><a href="plan.html">วางแผนเที่ยว</a></li>
+            <li><a href="travel.html">ข้อมูลการเดินทาง</a></li>
+            <li><a href="login.html">เข้าสู่ระบบ</a></li>
+        </ul>
+    </nav>
+</header>
+
+<!-- ส่วนหัวเว็บไซต์ -->
+<section class="hero">
+    <h1>🌸 แหล่งท่องเที่ยวแนะนำ 🌸</h1>
+    <p>ค้นพบความสวยงามของธรรมชาติและสถานที่ท่องเที่ยวในจังหวัดประจวบคีรีขันธ์</p>
+    <p>ทะเล ภูเขา น้ำตก และสถานที่พักผ่อนที่ไม่ควรพลาด</p>
+</section>
+
+<!-- รายการสถานที่ -->
+<section class="travel-section">
+
+    <div class="section-title">
+        <h2>สถานที่ท่องเที่ยวจังหวัดประจวบคีรีขันธ์</h2>
+        <p>รวมสถานที่ท่องเที่ยวสวย ๆ ทั้ง 11 แห่ง ที่รอให้คุณไปสัมผัส</p>
+    </div>
+
+    <div class="row g-4">
+
+        <!-- 1 อ่าวมะนาว -->
+        <div class="col-lg-4 col-md-6">
+            <div class="place-card">
+                <div class="image-wrap">
+                    <img src="images/aomanow.jpg" alt="อ่าวมะนาว">
+                </div>
+                <div class="place-content">
+                    <h3>อ่าวมะนาว</h3>
+                    <span class="district">อำเภอเมือง</span>
+                    <p>ชายหาดที่มีน้ำทะเลใสและหาดทรายสะอาด มีภูเขาล้อมรอบ เหมาะสำหรับเล่นน้ำ พักผ่อน และชมวิวทะเล</p>
+                    <div class="highlight">
+                        <strong>✨ จุดเด่น:</strong> เล่นน้ำทะเลและพักผ่อนริมชายหาด
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 2 เขาช่องกระจก -->
+        <div class="col-lg-4 col-md-6">
+            <div class="place-card">
+                <div class="image-wrap">
+                    <img src="images/Kaow.jpg" alt="เขาช่องกระจก">
+                </div>
+                <div class="place-content">
+                    <h3>เขาช่องกระจก</h3>
+                    <span class="district">อำเภอเมือง</span>
+                    <p>จุดชมวิวบนยอดเขาที่สามารถมองเห็นเมืองประจวบคีรีขันธ์และอ่าวทะเลได้อย่างสวยงาม เหมาะสำหรับผู้ที่ชอบการเดินขึ้นเขา</p>
+                    <div class="highlight">
+                        <strong>✨ จุดเด่น:</strong> ชมวิวเมืองและทะเลจากยอดเขา
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 3 เขาล้อมหมวก -->
+        <div class="col-lg-4 col-md-6">
+            <div class="place-card">
+                <div class="image-wrap">
+                    <img src="images/KLM.jpg" alt="เขาล้อมหมวก">
+                </div>
+                <div class="place-content">
+                    <h3>เขาล้อมหมวก</h3>
+                    <span class="district">อำเภอเมือง</span>
+                    <p>ภูเขาหินปูนภายในกองบิน 5 เป็นจุดชมวิวทะเลและอ่าวประจวบที่สวยงาม เหมาะสำหรับผู้ที่ชื่นชอบการผจญภัย</p>
+                    <div class="highlight">
+                        <strong>✨ จุดเด่น:</strong> เดินขึ้นเขาและชมวิวทะเลแบบมุมสูง
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 4 สะพานสราญวิถี -->
+        <div class="col-lg-4 col-md-6">
+            <div class="place-card">
+                <div class="image-wrap">
+                    <img src="images/sapanpla.jpg" alt="สะพานสราญวิถี">
+                </div>
+                <div class="place-content">
+                    <h3>สะพานสราญวิถี</h3>
+                    <span class="district">อำเภอเมือง</span>
+                    <p>สะพานสีแดงที่มีเอกลักษณ์โดดเด่น ตั้งอยู่ริมอ่าวประจวบ เหมาะสำหรับเดินเล่น ถ่ายภาพ และชมพระอาทิตย์ขึ้น</p>
+                    <div class="highlight">
+                        <strong>✨ จุดเด่น:</strong> ถ่ายภาพและชมพระอาทิตย์ขึ้น
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 5 หาดบ้านกรูด -->
+        <div class="col-lg-4 col-md-6">
+            <div class="place-card">
+                <div class="image-wrap">
+                    <img src="images/bankrutbeach.jpg" alt="หาดบ้านกรูด">
+                </div>
+                <div class="place-content">
+                    <h3>หาดบ้านกรูด</h3>
+                    <span class="district">อำเภอบางสะพาน</span>
+                    <p>ชายหาดที่มีต้นมะพร้าวเรียงราย น้ำทะเลสีฟ้าและบรรยากาศเงียบสงบ เหมาะสำหรับพักผ่อนและชมวิวทะเล</p>
+                    <div class="highlight">
+                        <strong>✨ จุดเด่น:</strong> พักผ่อนริมทะเลและถ่ายภาพกับต้นมะพร้าว
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 6 หาดหัวหิน -->
+        <div class="col-lg-4 col-md-6">
+            <div class="place-card">
+                <div class="image-wrap">
+                    <img src="images/huahinbeach.jpg" alt="หาดหัวหิน">
+                </div>
+                <div class="place-content">
+                    <h3>หาดหัวหิน</h3>
+                    <span class="district">อำเภอหัวหิน</span>
+                    <p>ชายหาดยอดนิยมที่มีหาดทรายกว้างและน้ำทะเลสวยงาม มีกิจกรรมทางทะเลและสถานที่พักผ่อนมากมาย</p>
+                    <div class="highlight">
+                        <strong>✨ จุดเด่น:</strong> เดินเล่นชายหาดและทำกิจกรรมทางทะเล
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 7 น้ำตกห้วยยาง -->
+        <div class="col-lg-4 col-md-6">
+            <div class="place-card">
+                <div class="image-wrap">
+                    <img src="images/huaiyangwaterfall.jpg" alt="น้ำตกห้วยยาง">
+                </div>
+                <div class="place-content">
+                    <h3>น้ำตกห้วยยาง</h3>
+                    <span class="district">อำเภอทับสะแก</span>
+                    <p>น้ำตกท่ามกลางป่าไม้และธรรมชาติที่ร่มรื่น มีน้ำไหลผ่านโขดหิน เหมาะสำหรับพักผ่อนและสัมผัสบรรยากาศธรรมชาติ</p>
+                    <div class="highlight">
+                        <strong>✨ จุดเด่น:</strong> ชมน้ำตกและเดินชมธรรมชาติ
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 8 เกาะทะลุ -->
+        <div class="col-lg-4 col-md-6">
+            <div class="place-card">
+                <div class="image-wrap">
+                    <img src="images/kohtalu.jpg" alt="เกาะทะลุ">
+                </div>
+                <div class="place-content">
+                    <h3>เกาะทะลุ</h3>
+                    <span class="district">อำเภอบางสะพานน้อย</span>
+                    <p>เกาะที่มีน้ำทะเลใสและแนวปะการังสวยงาม มีจุดเด่นเป็นช่องหินทะลุ สามารถทำกิจกรรมดำน้ำชมธรรมชาติใต้ทะเล</p>
+                    <div class="highlight">
+                        <strong>✨ จุดเด่น:</strong> ดำน้ำชมปะการังและทะเลใส
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 9 อุทยานแห่งชาติกุยบุรี -->
+        <div class="col-lg-4 col-md-6">
+            <div class="place-card">
+                <div class="image-wrap">
+                    <img src="images/phrayanakhoncave.jpg" alt="อุทยานแห่งชาติกุยบุรี">
+                </div>
+                <div class="place-content">
+                    <h3>อุทยานแห่งชาติกุยบุรี</h3>
+                    <span class="district">อำเภอกุยบุรี</span>
+                    <p>พื้นที่ป่าธรรมชาติที่อุดมสมบูรณ์ เป็นแหล่งชมสัตว์ป่า เช่น ช้างป่าและกระทิง เหมาะสำหรับผู้ที่รักธรรมชาติ</p>
+                    <div class="highlight">
+                        <strong>✨ จุดเด่น:</strong> ชมสัตว์ป่าและศึกษาธรรมชาติ
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 10 ถ้ำพระยานคร -->
+        <div class="col-lg-4 col-md-6">
+            <div class="place-card">
+                <div class="image-wrap">
+                    <img src="images/phrayanakhoncave.jpg" alt="ถ้ำพระยานคร">
+                </div>
+                <div class="place-content">
+                    <h3>ถ้ำพระยานคร</h3>
+                    <span class="district">อำเภอสามร้อยยอด</span>
+                    <p>ถ้ำธรรมชาติที่มีพระที่นั่งคูหาคฤหาสน์ตั้งอยู่ภายใน มีแสงแดดส่องลงมากระทบพระที่นั่ง เป็นภาพที่สวยงามและมีเอกลักษณ์</p>
+                    <div class="highlight">
+                        <strong>✨ จุดเด่น:</strong> ชมพระที่นั่งกลางถ้ำและธรรมชาติ
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 11 วนอุทยานปราณบุรี -->
+        <div class="col-lg-4 col-md-6">
+            <div class="place-card">
+                <div class="image-wrap">
+                    <img src="images/pranburiforestpark.webp" alt="วนอุทยานปราณบุรี">
+                </div>
+                <div class="place-content">
+                    <h3>อุทยานปราณบุรี</h3>
+                    <span class="district">อำเภอปราณบุรี</span>
+                    <p>แหล่งท่องเที่ยวเชิงธรรมชาติที่มีป่าชายเลนอุดมสมบูรณ์ มีสะพานไม้ให้เดินชมธรรมชาติและเรียนรู้ระบบนิเวศป่าชายเลน</p>
+                    <div class="highlight">
+                        <strong>✨ จุดเด่น:</strong> เดินสะพานไม้ชมป่าชายเลน
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- ส่วนเชื่อมโยงไปหน้าอาหาร -->
+<section class="food-cta">
+
+    <h2>🍰 อิ่มอร่อยกับอาหารท้องถิ่น</h2>
+
+    <p>
+        ค้นพบเมนูอาหารพื้นเมือง ของอร่อย
+        และของฝากขึ้นชื่อจากจังหวัดประจวบคีรีขันธ์
+    </p>
+
+    <a href="food.html" class="food-cta-btn">
+        ดูอาหารและของฝาก
+        <span>→</span>
+    </a>
+
+</section>
+
+<!-- ส่วนท้าย -->
+<footer class="footer-section">
+    <p>เที่ยวบ้านเรา | พาเที่ยวจังหวัดประจวบคีรีขันธ์ 🌸</p>
+    <p>พรรษชล 020 | ใบงานฝึกปฏิบัติวิชาการสร้างเว็บไซต์ทางธุรกิจ</p>
+</footer>
+
+<!-- กลับขึ้นด้านบน -->
+<button class="top-btn"
+    onclick="window.scrollTo({top:0, behavior:'smooth'})"
+    title="กลับขึ้นด้านบน">
+    ↑
+</button>
+
+</body>
+</html>

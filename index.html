@@ -1,0 +1,637 @@
+
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>หน้าแรก | เที่ยวบ้านเรา</title>
+
+<link rel="stylesheet" href="style.css">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<style>
+.travel-layout {
+    max-width: 1200px;
+    margin: 30px auto;
+    padding: 0 15px;
+}
+
+h1, h2 {
+    text-align: center;
+    color: #bd718d;
+}
+
+.slider {
+    width: 100%;
+    height: 350px;
+    overflow: hidden;
+    border-radius: 15px;
+    position: relative;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+}
+
+.slides {
+    display: flex;
+    width: 100%;
+    height: 100%;
+    transition: transform 0.5s ease;
+}
+
+.slides img {
+    flex: 0 0 100%;
+    width: 100%;
+    min-width: 0;
+    height: 100%;
+    object-fit: cover;
+}
+
+.slider button {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 45px;
+    height: 55px;
+    border: none;
+    border-radius: 10px;
+    background: rgba(0,0,0,0.5);
+    color: white;
+    font-size: 25px;
+    cursor: pointer;
+    z-index: 2;
+}
+
+.slider button:hover {
+    background: rgba(0,0,0,0.8);
+}
+
+.prev { left: 15px; }
+.next { right: 15px; }
+
+.dots {
+    position: absolute;
+    bottom: 15px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 9px;
+    z-index: 2;
+}
+
+.dots span {
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.6);
+    cursor: pointer;
+}
+
+.dots span.active {
+    background: white;
+    transform: scale(1.3);
+}
+
+.map-container {
+    width: 100%;
+    height: 350px;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+}
+
+.map-container iframe {
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+
+.place-info {
+    text-align: center;
+    margin-top: 15px;
+}
+
+.directions-btn {
+    display: inline-block;
+    background: #e77fa8;
+    color: white;
+    padding: 10px 20px;
+    border-radius: 25px;
+    text-decoration: none;
+    margin-top: 10px;
+}
+
+.directions-btn:hover {
+    background: #d65d8c;
+    color: white;
+}
+
+/* ช่องค้นหา */
+.search-box {
+    max-width: 600px;
+    margin: 25px auto 35px;
+    position: relative;
+    padding: 0 10px;
+}
+
+.search-box input {
+    width: 100%;
+    padding: 14px 50px 14px 20px;
+    border: 2px solid #e7a0b5;
+    border-radius: 30px;
+    outline: none;
+    font-size: 16px;
+    background: white;
+    color: #654D50;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+}
+
+.search-box input:focus {
+    border-color: #d65d8c;
+}
+
+.search-icon {
+    position: absolute;
+    right: 28px;
+    top: 12px;
+    font-size: 22px;
+    pointer-events: none;
+}
+
+.search-results {
+    position: absolute;
+    top: 65px;
+    left: 10px;
+    right: 10px;
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+    z-index: 10;
+    overflow: hidden;
+    display: none;
+    max-height: 300px;
+    overflow-y: auto;
+}
+
+.search-results button {
+    width: 100%;
+    border: none;
+    background: white;
+    padding: 12px 18px;
+    text-align: left;
+    color: #654D50;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+.search-results button:hover {
+    background: #FCE8EE;
+    color: #BD718D;
+}
+
+.search-results p {
+    padding: 12px 18px;
+    margin: 0;
+    color: #999;
+}
+
+.search-hint {
+    text-align: center;
+    color: #92777B;
+    font-size: 14px;
+    margin-top: -22px;
+    margin-bottom: 25px;
+}
+
+.card {
+    padding: 25px;
+    margin: 30px auto;
+    max-width: 1100px;
+    text-align: center;
+    border: none;
+    border-radius: 15px;
+}
+
+@media(max-width: 600px) {
+    .slider { height: 230px; }
+    .map-container { height: 280px; }
+    .dots { gap: 7px; }
+    .dots span {
+        width: 9px;
+        height: 9px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <p class="site-name">เที่ยวบ้านเรา</p>
+
+    <nav aria-label="เมนูหลัก">
+        <ul>
+            <li><a href="index.html">หน้าแรก</a></li>
+            <li><a href="places.html">ที่เที่ยว</a></li>
+            <li><a href="food.html">อาหาร</a></li>
+            <li><a href="plan.html">วางแผนเที่ยว</a></li>
+            <li><a href="travel.html">ข้อมูลการเดินทาง</a></li>
+            <li><a href="login.html">เข้าสู่ระบบ</a></li>
+        </ul>
+    </nav>
+</header>
+
+<main>
+
+    <h1>เที่ยวบ้านเราในหนึ่งวัน</h1>
+
+    <p class="text-center">
+        ชวนเดินตลาด ชิมอาหารพื้นถิ่น และพักชมวิวในชุมชน
+    </p>
+
+    <!-- ช่องค้นหาสถานที่ -->
+    <div class="search-box">
+
+        <input
+            type="text"
+            id="searchInput"
+            placeholder="🔍 ค้นหาสถานที่ หรือชื่ออำเภอ..."
+            autocomplete="off"
+        >
+
+        <span class="search-icon">🔍</span>
+
+        <div class="search-results" id="searchResults"></div>
+
+    </div>
+
+    <p class="search-hint">
+        เช่น เขาล้อมหมวก, น้ำตกห้วยยาง, หัวหิน, ทับสะแก
+    </p>
+
+    <div class="container-fluid travel-layout">
+
+        <div class="row g-4">
+
+            <!-- Google Maps -->
+            <div class="col-lg-6 col-md-6">
+
+                <h2>📍 แผนที่การเดินทาง</h2>
+
+                <div class="map-container">
+                    <iframe
+                        id="googleMap"
+                        src="https://www.google.com/maps?q=เขาล้อมหมวก+ประจวบคีรีขันธ์&output=embed"
+                        loading="lazy"
+                        allowfullscreen>
+                    </iframe>
+                </div>
+
+                <div class="place-info">
+
+                    <h3 id="mapPlace">เขาล้อมหมวก</h3>
+
+                    <p>ตำแหน่งสถานที่ท่องเที่ยว</p>
+
+                    <a id="directionLink"
+                       class="directions-btn"
+                       href="https://www.google.com/maps/dir/?api=1&destination=เขาล้อมหมวก+ประจวบคีรีขันธ์"
+                       target="_blank">
+                        🚗 ดูเส้นทางการเดินทาง
+                    </a>
+
+                </div>
+
+            </div>
+
+            <!-- สไลด์รูปภาพ -->
+            <div class="col-lg-6 col-md-6">
+
+                <h2>🌸 สถานที่ท่องเที่ยว</h2>
+
+                <div class="slider">
+
+                    <div class="slides" id="slides">
+
+                        <img src="images/KLM.jpg" alt="เขาล้อมหมวก">
+
+                        <img src="images/sapanpla.jpg" alt="สะพานสราญวิถี">
+
+                        <img src="images/aomanow.jpg" alt="อ่าวมะนาว">
+
+                        <img src="images/Kaow.jpg" alt="เขาช่องกระจก">
+
+                        <img src="images/bankrutbeach.jpg" alt="หาดบ้านกรูด">
+
+                        <img src="images/huahinbeach.jpg" alt="หาดหัวหิน">
+
+                        <img src="images/kohtalu.jpg" alt="เกาะทะลุ">
+
+                        <img src="images/kuiburinationalpark.jpg" alt="อุทยานแห่งชาติกุยบุรี">
+
+                        <img src="images/phrayanakhoncave.jpg" alt="ถ้ำพระยานคร">
+
+                        <img src="images/huaiyangwaterfall.jpg" alt="น้ำตกห้วยยาง">
+
+         <img src="images/kuiburinationalpark.jpg" alt="อุทยานแห่งชาติกุยบุรี">
+
+                    </div>
+
+                    <button class="prev" onclick="moveSlide(-1)">❮</button>
+
+                    <button class="next" onclick="moveSlide(1)">❯</button>
+
+                    <div class="dots" id="dots"></div>
+
+                </div>
+
+                <div class="place-info">
+
+                    <h3 id="placeName">เขาล้อมหมวก</h3>
+
+                    <p id="placeDescription">
+                        เลือกภาพเพื่อดูตำแหน่งและเส้นทางการเดินทาง
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+
+    <section class="card">
+        <h2>เริ่มจากจุดที่คุณสนใจ</h2>
+
+        <p>
+            เลือกสถานที่ที่อยากไป แล้วจัดเส้นทาง
+            ให้เหมาะสมกับเวลาของคุณ
+        </p>
+
+        <a class="button" href="places.html">ดูแหล่งท่องเที่ยว</a>
+    </section>
+
+</main>
+
+<footer>
+    <p>พรรษชล 020 | ใบงานฝึกปฏิบัติวิชาการสร้างเว็บไซต์ทางธุรกิจ</p>
+</footer>
+
+<script>
+
+let currentSlide = 0;
+
+// ข้อมูลสถานที่ท่องเที่ยวทั้ง 11 แห่ง
+const places = [
+
+    {
+        name: "เขาล้อมหมวก",
+        district: "อำเภอเมืองประจวบคีรีขันธ์",
+        location: "เขาล้อมหมวก ประจวบคีรีขันธ์"
+    },
+
+    {
+        name: "สะพานสราญวิถี",
+        district: "อำเภอเมืองประจวบคีรีขันธ์",
+        location: "สะพานสราญวิถี ประจวบคีรีขันธ์"
+    },
+
+    {
+        name: "อ่าวมะนาว",
+        district: "อำเภอเมืองประจวบคีรีขันธ์",
+        location: "อ่าวมะนาว ประจวบคีรีขันธ์"
+    },
+
+    {
+        name: "เขาช่องกระจก",
+        district: "อำเภอเมืองประจวบคีรีขันธ์",
+        location: "เขาช่องกระจก ประจวบคีรีขันธ์"
+    },
+
+    {
+        name: "หาดบ้านกรูด",
+        district: "อำเภอบางสะพาน",
+        location: "หาดบ้านกรูด ประจวบคีรีขันธ์"
+    },
+
+    {
+        name: "หาดหัวหิน",
+        district: "อำเภอหัวหิน",
+        location: "หาดหัวหิน ประจวบคีรีขันธ์"
+    },
+
+    {
+        name: "เกาะทะลุ",
+        district: "อำเภอบางสะพานน้อย",
+        location: "เกาะทะลุ บางสะพานน้อย ประจวบคีรีขันธ์"
+    },
+
+    {
+        name: "อุทยานแห่งชาติกุยบุรี",
+        district: "อำเภอกุยบุรี",
+        location: "อุทยานแห่งชาติกุยบุรี ประจวบคีรีขันธ์"
+    },
+
+    {
+        name: "ถ้ำพระยานคร",
+        district: "อำเภอสามร้อยยอด",
+        location: "ถ้ำพระยานคร สามร้อยยอด ประจวบคีรีขันธ์"
+    },
+
+    {
+        name: "น้ำตกห้วยยาง",
+        district: "อำเภอทับสะแก",
+        location: "น้ำตกห้วยยาง อำเภอทับสะแก ประจวบคีรีขันธ์"
+    },
+
+    {
+        name: "วนอุทยานปราณบุรี",
+        district: "อำเภอปราณบุรี",
+        location: "วนอุทยานปราณบุรี ประจวบคีรีขันธ์"
+    }
+
+];
+
+const totalSlides = places.length;
+
+// สร้างจุดเลือกรูป 11 จุด
+const dotsContainer = document.getElementById("dots");
+
+places.forEach((place, index) => {
+
+    const dot = document.createElement("span");
+
+    dot.onclick = function() {
+        goSlide(index);
+    };
+
+    dotsContainer.appendChild(dot);
+
+});
+
+// แสดงรูปและข้อมูลสถานที่
+function showSlide() {
+
+    document.getElementById("slides").style.transform =
+        "translateX(-" + (currentSlide * 100) + "%)";
+
+    const dots = document.querySelectorAll("#dots span");
+
+    dots.forEach((dot, index) => {
+
+        dot.classList.toggle(
+            "active",
+            index === currentSlide
+        );
+
+    });
+
+    const place = places[currentSlide];
+
+    document.getElementById("placeName").textContent =
+        place.name;
+
+    document.getElementById("mapPlace").textContent =
+        place.name;
+
+    document.getElementById("placeDescription").textContent =
+        place.district;
+
+    // เปลี่ยน Google Maps
+    document.getElementById("googleMap").src =
+        "https://www.google.com/maps?q=" +
+        encodeURIComponent(place.location) +
+        "&output=embed";
+
+    // เปลี่ยนลิงก์เส้นทาง
+    document.getElementById("directionLink").href =
+        "https://www.google.com/maps/dir/?api=1&destination=" +
+        encodeURIComponent(place.location);
+
+}
+
+// เลื่อนสไลด์
+function moveSlide(direction) {
+
+    currentSlide =
+        (currentSlide + direction + totalSlides) % totalSlides;
+
+    showSlide();
+
+}
+
+// เลือกรูปจากจุด
+function goSlide(index) {
+
+    currentSlide = index;
+
+    showSlide();
+
+}
+
+// =====================================
+// ระบบค้นหาสถานที่และชื่ออำเภอ
+// =====================================
+
+const searchInput = document.getElementById("searchInput");
+
+const searchResults = document.getElementById("searchResults");
+
+searchInput.addEventListener("input", function() {
+
+    const keyword = this.value.trim().toLowerCase();
+
+    searchResults.innerHTML = "";
+
+    if (keyword === "") {
+
+        searchResults.style.display = "none";
+
+        return;
+
+    }
+
+    // ค้นหาชื่อสถานที่และชื่ออำเภอ
+    const results = places
+        .map((place, index) => ({
+            ...place,
+            index: index
+        }))
+        .filter(place =>
+            place.name.toLowerCase().includes(keyword) ||
+            place.district.toLowerCase().includes(keyword) ||
+            place.location.toLowerCase().includes(keyword)
+        );
+
+    searchResults.style.display = "block";
+
+    if (results.length === 0) {
+
+        searchResults.innerHTML =
+            "<p>ไม่พบสถานที่ที่ค้นหา ลองค้นหาใหม่อีกครั้ง</p>";
+
+        return;
+
+    }
+
+    // แสดงผลการค้นหา
+    results.forEach(place => {
+
+        const button = document.createElement("button");
+
+        button.type = "button";
+
+        button.textContent =
+            "📍 " + place.name + " (" + place.district + ")";
+
+        button.onclick = function() {
+
+            // เลื่อนไปยังสถานที่ที่เลือก
+            goSlide(place.index);
+
+            // ล้างช่องค้นหา
+            searchInput.value = "";
+
+            // ซ่อนรายการค้นหา
+            searchResults.style.display = "none";
+
+        };
+
+        searchResults.appendChild(button);
+
+    });
+
+});
+
+// กด Enter เพื่อเลือกผลลัพธ์แรก
+searchInput.addEventListener("keydown", function(event) {
+
+    if (event.key === "Enter") {
+
+        const firstResult =
+            searchResults.querySelector("button");
+
+        if (firstResult) {
+            firstResult.click();
+        }
+
+    }
+
+});
+
+// คลิกด้านนอกเพื่อปิดผลการค้นหา
+document.addEventListener("click", function(event) {
+
+    if (!event.target.closest(".search-box")) {
+
+        searchResults.style.display = "none";
+
+    }
+
+});
+
+// แสดงสถานที่แรกเมื่อเปิดหน้าเว็บ
+showSlide();
+
+</script>
+
+</body>
+</html>
